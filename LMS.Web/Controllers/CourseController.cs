@@ -98,6 +98,18 @@ namespace LMS.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public IActionResult Details(int id)
+        {
+            var course = Courses.FirstOrDefault(c => c.Id == id);
+
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return View(course);
+        }
+
         // GET: Course/Delete/1
         public IActionResult Delete(int id)
         {

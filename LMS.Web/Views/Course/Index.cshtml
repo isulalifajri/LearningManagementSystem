@@ -32,6 +32,12 @@
                 <td>@course.Description</td>
                 <td>@course.Price.ToString("N0")</td>
                 <td>
+                    <a asp-action="Details"
+                    asp-route-id="@course.Id"
+                    class="btn btn-sm btn-info">
+                        Details
+                    </a>
+
                     <a asp-action="Edit"
                     asp-route-id="@course.Id"
                     class="btn btn-sm btn-warning">

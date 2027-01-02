@@ -97,5 +97,36 @@ namespace LMS.Web.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: Course/Delete/1
+        public IActionResult Delete(int id)
+        {
+            var course = Courses.FirstOrDefault(c => c.Id == id);
+
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return View(course);
+        }
+
+        // POST: Course/Delete/1
+        [HttpPost]
+        [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var course = Courses.FirstOrDefault(c => c.Id == id);
+
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            Courses.Remove(course);
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

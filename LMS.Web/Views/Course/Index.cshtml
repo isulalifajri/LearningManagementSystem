@@ -1,6 +1,12 @@
 @model List<LMS.Web.Models.Course>
 
-<h1>Course Management</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Course Management</h1>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Add Course
+    </a>
+</div>
 
 <table class="table table-bordered">
     <thead>

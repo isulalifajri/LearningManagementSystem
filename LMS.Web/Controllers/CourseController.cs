@@ -5,27 +5,55 @@ namespace LMS.Web.Controllers
 {
     public class CourseController : Controller
     {
+        private static readonly List<Course> Courses = new()
+        {
+            new Course
+            {
+                Id = 1,
+                Title = "Laravel Fundamentals",
+                Description = "Learn Laravel from scratch",
+                Price = 150000
+            },
+            new Course
+            {
+                Id = 2,
+                Title = "ASP.NET Core MVC",
+                Description = "Learn ASP.NET Core MVC",
+                Price = 200000
+            }
+        };
+
+        // Bertugas menampilkan halaman form tambah kursus.
         public IActionResult Index()
         {
-            var courses = new List<Course>
-            {
-                new Course
-                {
-                    Id = 1,
-                    Title = "Laravel Fundamentals",
-                    Description = "Learn Laravel from scratch",
-                    Price = 150000
-                },
-                new Course
-                {
-                    Id = 2,
-                    Title = "ASP.NET Core MVC",
-                    Description = "Learn ASP.NET Core MVC",
-                    Price = 200000
-                }
-            };
+            return View(Courses);
+        }
 
-            return View(courses);
+        // GET: Course/Create
+        // Bertugas menerima data yang dikirim dari form.
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: Course/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Course course)
+        {
+            // Memeriksa apakah data sudah memenuhi validasi yang kita tentukan di Model.
+            if (!ModelState.IsValid)
+            {
+                return View(course);
+            }
+
+            course.Id = Courses.Max(c => c.Id) + 1;
+
+            // Memasukkan kursus baru ke dalam list.
+            Courses.Add(course);
+
+            // Setelah berhasil menambahkan kursus, pengguna diarahkan kembali ke halaman daftar kursus.
+            return RedirectToAction(nameof(Index));
         }
     }
 }

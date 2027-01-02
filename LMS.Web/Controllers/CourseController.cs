@@ -55,5 +55,47 @@ namespace LMS.Web.Controllers
             // Setelah berhasil menambahkan kursus, pengguna diarahkan kembali ke halaman daftar kursus.
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: Course/Edit/1
+        public IActionResult Edit(int id)
+        {
+            var course = Courses.FirstOrDefault(c => c.Id == id);
+
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return View(course);
+        }
+
+        // POST: Course/Edit/1
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, Course course)
+        {
+            if (id != course.Id)
+            {
+                return BadRequest();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(course);
+            }
+
+            var existingCourse = Courses.FirstOrDefault(c => c.Id == id);
+
+            if (existingCourse == null)
+            {
+                return NotFound();
+            }
+
+            existingCourse.Title = course.Title;
+            existingCourse.Description = course.Description;
+            existingCourse.Price = course.Price;
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
